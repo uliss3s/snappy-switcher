@@ -639,6 +639,7 @@ static void handle_command(const char *payload) {
 
     config = load_config_from(path_buf); /* path buf will be NULL if none provided */
     render_set_config(config);
+    icons_set_config(config);
     icons_init(config->icon_theme, config->icon_fallback);
     input_set_group_cycle_key(config->group_cycle_key);
     input_set_group_cycle_button(config->group_cycle_button);
@@ -794,6 +795,7 @@ static int run_daemon(const char *config_path) {
   if (!config)
     config = get_default_config();
   render_set_config(config);
+  icons_set_config(config);
   icons_init(config->icon_theme, config->icon_fallback);
   input_set_group_cycle_key(config->group_cycle_key);
   input_set_group_cycle_button(config->group_cycle_button);

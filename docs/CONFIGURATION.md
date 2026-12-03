@@ -111,7 +111,7 @@ flowchart LR
 | `follow_monitor` | `true`, `false` | `false` | Panel follows the focused monitor |
 | `sticky_mode` | `true`, `false` | `false` | When true, opening the switcher retains focus on the currently active window instead of immediately jumping to the previous window. |
 | `ignore_pinned` | `true`, `false` | `false` | Exclude pinned (always-on-top, all-workspace) windows like PiP from the switcher. |
-| `ignore_special` | `true`, `false` | `true` | Exclude windows on special (scratchpad) workspaces. Covers both unnamed (`special`) and named (`special:term`, `special:magic`, etc.) workspaces. |
+| `ignore_special` | `true`, `false` | `true` | Exclude windows on special (`special` / `special:*`) and named workspaces. Set to `false` to display them in the switcher. |
 | `group_cycle_key` | `above_tab`, any XKB key name, `none` | `above_tab` | Key that cycles the selected group card through its windows (Shift goes backward). `above_tab` is the physical key above Tab on any layout (`` ` `` on US, `'` on ABNT2). Any XKB keysym name works too, e.g. `space` or `grave`. Setting it to a navigation key (Tab, arrows, Return, Escape) replaces that key's function. |
 | `group_cycle_button` | `right`, `middle`, `side`/`back`, `extra`/`forward`, `none` | `right` | Mouse button that does the same as `group_cycle_key` when `mouse_support` is on (Shift+click goes backward). Left is reserved for switching. |
 | `mouse_support` | `true`, `false` | `false` | Hover a card to highlight it and left-click to switch to it. Clicking a group card with `group_cycle_button` (right by default) cycles its windows like `group_cycle_key` (Shift+click goes backward). When `false`, the popup ignores the pointer. |
@@ -358,6 +358,32 @@ flowchart LR
 theme = Papirus-Dark
 fallback = hicolor
 show_letter_fallback = true
+```
+
+---
+
+## [custom_icons] -- Per-Class Icon Overrides
+
+Override or assign icons for specific window classes without editing system `.desktop` files. Find the exact class name of any open window with:
+
+```bash
+hyprctl clients | grep "class:"
+```
+
+Each entry under `[custom_icons]` supports **two modes**:
+1. **Theme icon name / alias** (no `/`): Maps a custom window class (e.g. `kitty --class kitty-work`) or mismatched class (`code`, `md.obsidian.Obsidian`) to an icon name in your active icon theme / `/usr/share/pixmaps`.
+2. **Direct image file path** (`/...` or `~/...`): Loads any `.svg`, `.png`, or `.jpg` file directly from disk and scales it down to `icon_size`. Ideal for AppImages, custom scripts, or custom per-window artwork.
+
+> [!TIP]
+> **Sharp, blurless rendering:** Prefer `.svg` vector icons when possible, or size custom raster images (`.png` / `.jpg`) to match your `[layout]` `icon_size` (e.g. `56x56` or `64x64`, or a clean multiple like `128x128`) so they render 1:1 without interpolation blur.
+
+```ini
+[custom_icons]
+kitty-work           = kitty
+kitty-fruity         = ~/.config/snappy-switcher/icons/fruity.png
+kitty-other          = /home/user/pic/icon.svg
+code                 = vscode
+md.obsidian.Obsidian = obsidian
 ```
 
 ---
